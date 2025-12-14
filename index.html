@@ -1,66 +1,284 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog de Comunicación</title>
+    <title>Blog de Comunicación - Juan José Gallego</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- CSS Externo -->
-    <link rel="stylesheet" href="styles.css">
-</head>
+    <style>
+        /* ===== ESTILOS GENERALES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 56px;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== BARRA DE NAVEGACIÓN ===== */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .nav-link:hover {
+            color: #00d4ff !important;
+        }
+
+        /* Clase activa para el script */
+        .nav-link.active {
+            color: #00d4ff !important;
+            font-weight: bold;
+        }
+
+        /* ===== SECCIÓN HERO ===== */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #0088ff 100%);
+            color: white;
+            padding: 100px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-section.hero-bg {
+            background-image: linear-gradient(rgba(8, 16, 38, 0.55), rgba(8, 16, 38, 0.55)), url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center center;
+        }
+
+        .hero-section h1 {
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-section .lead {
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .btn-cta {
+            background: linear-gradient(90deg, #00d4ff 0%, #667eea 100%);
+            border: none;
+            box-shadow: 0 8px 20px rgba(100, 120, 255, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            color: white;
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(100, 120, 255, 0.30);
+            color: white;
+        }
+
+        .hero-content {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1::after {
+            content: '';
+            display: block;
+            margin: 16px auto 0;
+            width: 80px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.25), rgba(255,255,255,0.65));
+        }
+
+        /* ===== TARJETA DE COMUNICACIÓN EFECTIVA ===== */
+        .comunicacion-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .comunicacion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .comunicacion-card h2 {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .info-item {
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+
+        .info-item .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .info-item h5 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: #555;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ===== TARJETA DE AUTOR ===== */
+        .author-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .author-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .author-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            overflow: hidden;
+        }
+
+        .author-avatar .author-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-card .card-title {
+            color: #333;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        section {
+            min-height: 60vh;
+            padding: 80px 0;
+        }
+
+        section h2 {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* ===== ANIMACIONES DE SCROLL ===== */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== DECORACIONES HERO ===== */
+        .hero-decor {
+            position: absolute;
+            max-width: 220px;
+            opacity: 0.85;
+            filter: saturate(0.9) contrast(0.9) drop-shadow(0 10px 25px rgba(0,0,0,.15));
+            z-index: 0;
+            pointer-events: none;
+        }
+        .hero-decor-left { left: -10%; top: 10%; transform: rotate(-5deg); }
+        .hero-decor-right { right: -10%; bottom: -5%; transform: rotate(7deg); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-decor { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 80px 0 60px; }
+            .hero-section h1 { font-size: 2rem; }
+            .comunicacion-card { padding: 25px; }
+            section { padding: 60px 0; }
+            .hero-content { padding: 18px; }
+        }
+    </style>
+</head>
 <body>
-    <!-- Barra de Navegación Fija -->
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#inicio"> Blog Comunicación</a>
+            <a class="navbar-brand" href="#inicio">Blog Comunicación</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#inicio">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#verbal">Comunicación Verbal</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#no-verbal">Comunicación No Verbal</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#cuento">Cuento</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#funciones">Funciones del Lenguaje</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#verbal">Verbal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#no-verbal">No Verbal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cuento">Cuento</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#funciones">Funciones</a></li>
                 </ul>
             </div>
+        </div>
     </nav>
 
-    <!-- Sección Inicio -->
     <section id="inicio" class="hero-section fade-in-section">
-        <!-- Imágenes decorativas alrededor del hero. Pon tus archivos en images/, ejemplo: decor-left.png y decor-right.png -->
-        <img src="images/decor-left.png" alt="" aria-hidden="true" class="hero-decor hero-decor-left">
-        <img src="images/decor-right.png" alt="" aria-hidden="true" class="hero-decor hero-decor-right">
+        <img src="images/decor-left.png" alt="" class="hero-decor hero-decor-left">
+        <img src="images/decor-right.png" alt="" class="hero-decor hero-decor-right">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center hero-content">
-                    <h1 class="display-4 mb-4">Bienvenido: donde las palabras construyen puentes</h1>
-                    <p class="lead mb-4">La comunicación es el tejido donde confluyen ideas, emociones y silencios; es el lenguaje con que transformamos lo íntimo en lo colectivo. Aquí no sólo describimos canales y técnicas: exploramos cómo cada palabra, cada gesto y cada pausa define la forma en que nos comprendemos y nos dignificamos como personas.</p>
-                    <p class="mb-4">En este espacio encontrarás análisis, historias y herramientas prácticas para hablar con claridad, escuchar con presencia y leer lo que no se dice. La comunicación, cuando se practica con respeto y honestidad, se convierte en puente: entre personas, entre ideas y entre futuros posibles.</p>
-                    <div class="d-flex justify-content-center gap-3 mt-3">
-                        <a href="#verbal" class="btn btn-primary btn-lg btn-cta">Explorar recursos</a>
-                        <a href="#cuento" class="btn btn-outline-light btn-lg">Leer un cuento</a>
-                    </div>
-                    <p class="text-muted small mt-3">¿Buscas una guía rápida? <a href="#funciones" class="link-light">Funciones del lenguaje</a></p>
+                    <h1 class="display-4 mb-4">La Comunicación Humana</h1>
+                    <p class="lead mb-4">Explora las dimensiones de la palabra, el gesto y el mensaje en nuestra interacción cotidiana.</p>
+                    <a href="#verbal" class="btn btn-cta btn-lg px-5">Comenzar Lectura</a>
                 </div>
             </div>
-
+            
             <div class="row mt-5">
                 <div class="col-lg-10 mx-auto">
                     <div class="comunicacion-card">
@@ -69,31 +287,15 @@
                             <div class="col-md-6">
                                 <div class="info-item">
                                     <span class="icon">📝</span>
-                                    <h5>Definición:</h5>
-                                    <p>La comunicación es el intercambio de información entre individuos o grupos para
-                                        transmitir conocimiento, sentimientos y experiencias.</p>
+                                    <h5>Definición</h5>
+                                    <p>Intercambio de información para transmitir conocimientos y emociones.</p>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="info-item">
                                     <span class="icon">🎯</span>
-                                    <h5>Importancia:</h5>
-                                    <p>Una comunicación efectiva mejora las relaciones, resuelve conflictos y facilita
-                                        la colaboración en equipos de trabajo.</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="info-item">
-                                    <span class="icon">🌐</span>
-                                    <h5>Tipos:</h5>
-                                    <p>Verbal, no verbal, escrita, visual y digital.</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="info-item">
-                                    <span class="icon">💬</span>
-                                    <h5>Elementos:</h5>
-                                    <p>Emisor, mensaje, receptor, canal y retroalimentación.</p>
+                                    <h5>Importancia</h5>
+                                    <p>Mejora relaciones, resuelve conflictos y facilita la colaboración.</p>
                                 </div>
                             </div>
                         </div>
@@ -103,360 +305,152 @@
         </div>
     </section>
 
-    <!-- Autores del Blog -->
-    <section class="py-5 bg-light fade-in-section">
-        <div class="container">
-            <h2 class="text-center mb-5">Autores del Blog</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-6 col-lg-4">
-                    <div class="card author-card">
-                        <div class="card-body text-center">
-                            <div class="author-avatar mb-3">
-                                <img src="images/WhatsApp Image 2025-12-01 at 6.48.33 PM.jpeg" alt="Foto de Juan José Gallego Bran" class="author-photo" loading="lazy">
-                            </div>
-                            <h4 class="card-title">Juan José Gallego Bran</h4>
-                            <p class="text-muted mb-3">Especialista en Comunicación Verbal</p>
-                            <p class="card-text">Apasionado por transmitir ideas claras.</p>
-                            <a href="mailto:juan.jose@blog.com" class="btn btn-outline-primary">
-                                📧 juan.jose@blog.com
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sección Comunicación Verbal -->
     <section id="verbal" class="py-5 fade-in-section">
         <div class="container">
-            <h2 class="text-center mb-4">Comunicación Verbal</h2>
-            <div class="row">
+            <h2 class="text-center">Comunicación Verbal</h2>
+            <div class="row mt-4">
                 <div class="col-lg-8 mx-auto">
-                    <div class="lead">
-                        <div class="row g-4 align-items-start">
-                            <div class="col-md-4">
-                                <!-- Imagen: coloca la imagen en 'images/color-del-paraiso.jpg' -->
-                                <figure>
-                                    <img loading="lazy" src="images/coleccion-escenas-terapia-habla_23-2149236220.avif"
-                                        alt="Fotograma de El color del paraíso" class="img-fluid rounded shadow-sm">
-                                </figure>
-                            </div>
-                            <div class="col-md-8">
-                                <ol>
-                                    <li>
-                                        <strong>Según el video (<a href="https://shre.ink/DDwx" target="_blank"
-                                                rel="noopener noreferrer">https://shre.ink/DDwx</a>):</strong>
-                                        <p>¿Cuáles son los tipos de comunicación que asumen los seres humanos en su
-                                            interacción
-                                            cotidiana?</p>
-                                        <p>Los principales tipos de comunicación que asumen las personas son:</p>
-                                        <ul>
-                                            <li><strong>Comunicación pasiva:</strong> la persona evita expresar sus
-                                                opiniones o
-                                                sentimientos para evitar conflictos.</li>
-                                            <li><strong>Comunicación agresiva:</strong> se impone la opinión sin
-                                                respetar a los
-                                                demás.</li>
-                                            <li><strong>Comunicación pasiva‑agresiva:</strong> combina la evitación del
-                                                conflicto con expresiones indirectas de enojo o manipulación.</li>
-                                            <li><strong>Comunicación asertiva:</strong> expresa ideas, sentimientos y
-                                                necesidades de manera clara, directa y respetuosa.</li>
-                                        </ul>
-                                    </li>
-                                    <li>
-                                        <strong>¿Cuál es la diferencia entre comunicación agresiva y comunicación
-                                            pasiva?</strong>
-                                        <p>En la comunicación agresiva, la persona busca dominar o imponer su punto de
-                                            vista sin
-                                            considerar los sentimientos o derechos de los demás.</p>
-                                        <p>En la comunicación pasiva, la persona no defiende sus propios derechos ni
-                                            expresa lo
-                                            que piensa, permitiendo que otros tomen decisiones por ella.</p>
-                                        <p><strong>En resumen:</strong> la agresiva impone; la pasiva se somete.</p>
-                                    </li>
-                                    <li>
-                                        <strong>Ejemplo de comunicación pasiva‑agresiva (vida cotidiana):</strong>
-                                        <p>Un compañero de trabajo acepta hacer una tarea que no quería, pero luego la
-                                            realiza
-                                            lentamente o con errores a propósito para mostrar su molestia sin decirlo
-                                            directamente. Esto demuestra una actitud pasiva‑agresiva: no confronta, pero
-                                            expresa
-                                            su inconformidad de forma indirecta.</p>
-                                    </li>
-                                    <li>
-                                        <strong>¿Qué características tiene la comunicación asertiva?</strong>
-                                        <ul>
-                                            <li>Expresa pensamientos y sentimientos de forma directa y respetuosa.</li>
-                                            <li>Escucha activamente y respeta las opiniones de los demás.</li>
-                                            <li>Mantiene el control emocional.</li>
-                                            <li>Busca soluciones y acuerdos, no ganar discusiones.</li>
-                                            <li>Usa un lenguaje corporal congruente y un tono calmado.</li>
-                                        </ul>
-                                    </li>
-                                    <li>
-                                        <strong>Contestar las preguntas del siguiente video:</strong> <a
-                                            href="https://www.youtube.com/watch?v=u4sQ9jwySz4" target="_blank"
-                                            rel="noopener noreferrer">https://www.youtube.com/watch?v=u4sQ9jwySz4</a>
-                                        <ul>
-                                            <li><strong>Primera escena:</strong> El personaje fue agresivo.</li>
-                                            <li><strong>Segunda escena:</strong> El personaje fue asertivo.</li>
-                                            <li><strong>Tercera escena:</strong>
-                                                <ul>
-                                                    <li>La señora (cara de papa): pasiva‑agresiva.</li>
-                                                    <li>El señor (cara de papa): agresivo.</li>
-                                                </ul>
-                                            </li>
-                                            <li><strong>Cuarta escena:</strong>
-                                                <ul>
-                                                    <li>El chef: agresivo.</li>
-                                                    <li>El empleado: pasivo.</li>
-                                                    <li>La empleada: pasiva‑agresiva.</li>
-                                                </ul>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ol>
-                            </div>
-                        </div>
+                    <div class="card p-4 shadow-sm">
+                        <h4>Estilos de Comunicación</h4>
+                        <p>Los seres humanos asumen diferentes posturas al interactuar:</p>
+                        <ul>
+                            <li><strong>Pasiva:</strong> Evita conflictos y no expresa necesidades.</li>
+                            <li><strong>Agresiva:</strong> Impone criterios sin respetar a los demás.</li>
+                            <li><strong>Asertiva:</strong> El ideal; clara, respetuosa y directa.</li>
+                        </ul>
+                        
+
+[Image of assertive communication vs aggressive and passive communication styles]
+
                     </div>
                 </div>
+            </div>
+        </div>
     </section>
 
-    <!-- Sección Comunicación No Verbal -->
     <section id="no-verbal" class="py-5 bg-light fade-in-section">
         <div class="container">
-            <h2 class="text-center mb-4">Comunicación No Verbal</h2>
-            <div class="row">
+            <h2 class="text-center">Comunicación No Verbal</h2>
+            <div class="row mt-4">
                 <div class="col-lg-8 mx-auto">
-                    <div class="lead">
-                        <h3>Análisis de microexpresiones en dos escenas de <em>El color del paraíso</em> (1999)</h3>
-                        <div class="row g-4 align-items-start">
-                            <div class="col-md-4">
-                                <!-- Imagen: coloca la imagen en 'images/color-del-paraiso.jpg' -->
-                                <figure>
-                                    <img loading="lazy" src="images/El_color_del_paraaiso-909636045-large.jpg"
-                                        alt="Fotograma de El color del paraíso" class="img-fluid rounded shadow-sm">
-                                    <figcaption class="text-muted small text-center mt-2">Fotograma: <em>El color del
-                                            paraíso</em> (1999)</figcaption>
-                                </figure>
-                            </div>
-                            <div class="col-md-8">
-                                <ol>
-                                    <li>
-                                        <h4>Escena 1: El padre espera la respuesta del director</h4>
-                                        <p><strong>Momento de la película:</strong> Cuando el padre de Mohammad llega al
-                                            internado para recogerlo y el director intenta explicarle que el niño posee
-                                            habilidades especiales a pesar de su ceguera.</p>
-                                        <p><strong>Descripción de la escena:</strong> El director habla con el padre en
-                                            el patio. El padre se muestra rígido, con el ceño ligeramente fruncido y la
-                                            mandíbula apretada. Apenas responde y evita el contacto visual mientras
-                                            escucha que Mohammad es talentoso.</p>
-                                        <p><strong>Microexpresiones presentes:</strong></p>
-                                        <ul>
-                                            <li><strong>Desprecio:</strong> Se observa una ligera elevación unilateral
-                                                de la comisura del labio cuando escucha elogios hacia su hijo.</li>
-                                            <li><strong>Ansiedad / miedo:</strong> Levantamiento breve de las cejas
-                                                cuando el director le pide involucrarse más.</li>
-                                            <li><strong>Vergüenza:</strong> Baja la mirada rápidamente en varios
-                                                momentos, mostrando incomodidad y conflicto interno.</li>
-                                        </ul>
-                                        <p><strong>Justificación:</strong> Esta escena revela emociones reprimidas del
-                                            padre, especialmente el rechazo y la vergüenza que siente al tener un hijo
-                                            con discapacidad. Las microexpresiones permiten interpretar sus emociones
-                                            profundas, las cuales no expresa verbalmente.</p>
-                                    </li>
-                                    <li>
-                                        <h4>Escena 2: Mohammad escucha y siente la naturaleza</h4>
-                                        <p><strong>Momento de la película:</strong> Después de volver a casa, cuando
-                                            Mohammad se sienta sobre la hierba y experimenta la naturaleza a través del
-                                            tacto y el oído.</p>
-                                        <p><strong>Descripción de la escena:</strong> Mohammad toca el suelo, hojas,
-                                            insectos y agua. Su rostro cambia rápidamente entre alegría, curiosidad y
-                                            tristeza. Aunque no ve, percibe el mundo con sensibilidad profunda.</p>
-                                        <p><strong>Microexpresiones presentes:</strong></p>
-                                        <ul>
-                                            <li><strong>Alegría:</strong> Sonrisas breves y elevación rápida de las
-                                                mejillas al escuchar sonidos de animales.</li>
-                                            <li><strong>Tristeza:</strong> Descenso de las comisuras del labio cuando
-                                                piensa en su padre y su rechazo.</li>
-                                            <li><strong>Sorpresa:</strong> Elevación súbita de las cejas al tocar
-                                                elementos inesperados de la naturaleza.</li>
-                                        </ul>
-                                        <p><strong>Justificación:</strong> Las microexpresiones de Mohammad son
-                                            espontáneas y puras. Reflejan la conexión emocional con su entorno y la
-                                            sensibilidad con la que experimenta el mundo a pesar de su ceguera.</p>
-                                    </li>
-                                </ol>
-                                <h5>Referencias</h5>
-                                <p><cite>Majidi, M. (1999). <em>El color del paraíso</em> [Película]. Irán: IRIB.</cite>
-                                </p>
-                                <p>Las descripciones y análisis se basan en observación directa de las escenas de la
-                                    película.</p>
-                            </div>
-                        </div>
+                    <div class="card p-4 shadow-sm">
+                        <h4>Análisis: El Color del Paraíso</h4>
+                        <p>Las microexpresiones revelan lo que las palabras callan. En el filme observamos cómo el desprecio, el miedo o la alegría se manifiestan en fracciones de segundo.</p>
+                        <p><strong>Elementos clave:</strong> Kinésica (gestos), Proxémica (distancia) y Paralenguaje (tono de voz).</p>
+                        
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sección Cuento -->
     <section id="cuento" class="py-5 fade-in-section">
         <div class="container">
-            <h2 class="text-center mb-4">Cuento</h2>
-            <div class="row">
+            <h2 class="text-center">La Sapa Caramelo</h2>
+            <div class="row mt-4">
                 <div class="col-lg-8 mx-auto">
-                    <h3 class="mb-3">La Sapa Caramelo</h3>
-                    <div class="row g-4 align-items-start">
-                        <div class="col-md-4">
-                            <!-- Imagen: coloca la imagen en 'images/sapa-caramelo.jpg' -->
-                            <figure>
-                                <img loading="lazy" src="images/ChatGPT Image 1 dic 2025, 18_23_10.png"
-                                    alt="Ilustración de La Sapa Caramelo" class="img-fluid rounded shadow-sm">
-                                <figcaption class="text-muted small text-center mt-2">Ilustración: La Sapa Caramelo
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div class="col-md-8">
-                            <p class="lead">Estaba la Sapa Caramelo sentada en la orilla del río Cauca, en el peñasco
-                                más alto de la región. De repente, en una montaña a lo lejos, vio una bandera del ELN;
-                                la Sapa Caramelo informó a su comunidad para estar atentos ante aquel suceso.</p>
-                            <p>La Sapa Caramelo se acercó a la alcaldía del Cauca y le informó al alcalde. La Sapa notó
-                                algo en el alcalde que le dio un poco de risa: tenía un moco en la nariz y era grande,
-                                muy grande. La Sapa es una persona muy poco formal.</p>
-                            <p>Pasados los minutos, después de tanto alboroto por un moco, el alcalde dijo que tenían
-                                que poner una estaca en la bandera para hacerle saber a aquel grupo armado que el pueblo
-                                no está solo y no tiene ningún miedo. El pueblo se unió y quiso hacerle frente al grupo
-                                armado. A La Sapa Caramelo se le formó un nudo en la garganta; le dio miedo, ya que ella
-                                no estaba de acuerdo con lo que había dicho el alcalde, pero se armó de valor y decidió
-                                ayudar al pueblo.</p>
-                            <p>Con las tapas de las ollas hicieron un escándalo por toda la región, obligando a aquel
-                                grupo armado a salir; querían demostrar que no tenían miedo y estaban dispuestos a darlo
-                                todo. Después de tanto alboroto y tantas protestas, se llenaron de esperanza y lograron
-                                que nadie los tocara.</p>
-                        </div>
+                    <div class="card p-4 shadow-sm border-0 bg-info text-white">
+                        <p class="fst-italic">"Estaba la Sapa Caramelo sentada en la orilla del río Cauca... a través del ruido de las tapas de ollas y la unión del pueblo, demostraron que la comunicación y la valentía pueden cambiar realidades."</p>
                     </div>
                 </div>
             </div>
         </div>
-        </div>
     </section>
 
-    <!-- Sección Funciones del Lenguaje -->
     <section id="funciones" class="py-5 bg-light fade-in-section">
         <div class="container">
-            <h2 class="text-center mb-4">Funciones del Lenguaje</h2>
-            <div class="row">
+            <h2 class="text-center">Funciones del Lenguaje</h2>
+            <div class="row mt-4">
                 <div class="col-lg-8 mx-auto">
-                    <div class="lead">
-                        <h3>La función referencial del lenguaje</h3>
-                        <p>La función referencial, también llamada función informativa o cognitiva, es la que utiliza el
-                            lenguaje para transmitir información objetiva sobre la realidad. Su propósito es describir
-                            hechos, datos verificables, procesos o conceptos sin involucrar emociones ni intenciones
-                            persuasivas.</p>
-
-                        <h4>Importancia</h4>
-                        <ul>
-                            <li>Permite comunicar información precisa y verificable.</li>
-                            <li>Facilita la transmisión de conocimientos en ciencia, educación y tecnología.</li>
-                            <li>Garantiza claridad y objetividad en contextos donde los datos deben ser exactos.</li>
-                            <li>Construye una comprensión compartida entre hablantes sobre hechos reales.</li>
-                            <li>Es esencial para la investigación, documentación y divulgación del conocimiento.</li>
-                        </ul>
-
-                        <h4>Recursos lingüísticos</h4>
-                        <p>Para lograr objetividad, esta función utiliza recursos como:</p>
-                        <ul>
-                            <li><strong>Léxico denotativo:</strong> Palabras con significado literal.</li>
-                            <li><strong>Oraciones enunciativas:</strong> Afirmaciones o negaciones directas.</li>
-                            <li><strong>Tiempos verbales descriptivos:</strong> Generalmente en presente simple.</li>
-                            <li><strong>Datos concretos:</strong> Fechas, cantidades, estadísticas.</li>
-                            <li><strong>Definiciones y explicaciones:</strong> Para aclarar conceptos.</li>
-                            <li><strong>Conectores lógicos:</strong> como 'por lo tanto', 'además', 'después'.</li>
-                        </ul>
-
-                        <h4>Ejemplos</h4>
-                        <ul>
-                            <li>La Tierra tarda 24 horas en completar una rotación.</li>
-                            <li>El corazón humano tiene cuatro cavidades.</li>
-                            <li>Colombia está ubicada en la región noroccidental de América del Sur.</li>
-                            <li>El agua hierve a 100 °C.</li>
-                        </ul>
-
-                        <h4>Función referencial en situaciones reales</h4>
-                        <ol>
-                            <li>En una clase: 'El sujeto es la parte de la oración que realiza la acción.'</li>
-                            <li>En una noticia: 'Un sismo de magnitud 5.2 se registró a las 3:40 a.m.'</li>
-                            <li>En un informe: 'El inventario disminuyó un 8 % respecto al mes anterior.'</li>
-                            <li>En un consultorio médico: 'La presión arterial es de 120/80.'</li>
-                            <li>En señalización pública: 'Límite de velocidad: 60 km/h.'</li>
-                        </ol>
-
-                        <h4>Análisis</h4>
-                        <p>La función referencial se caracteriza por su objetividad, su enfoque en el contexto y el uso
-                            de expresiones directas y verificables. No expresa las emociones del hablante y se centra
-                            exclusivamente en transmitir hechos comprobables.</p>
-
-                        <h4>Ejemplos cotidianos interpretados</h4>
-                        <ul>
-                            <li>'El bus pasa cada 10 minutos.' → Informa sobre un hecho verificable.</li>
-                            <li>'El aula 204 está en el segundo piso.' → Describe una ubicación objetiva.</li>
-                            <li>'La batería está al 15 %.' → Dato medible sin emociones.</li>
-                            <li>'La cita médica es el lunes.' → Información concreta.</li>
-                            <li>'El chocolate contiene cacao, azúcar y leche.' → Enumeración objetiva.</li>
-                        </ul>
-
-                        <h4>Bibliografía</h4>
-                        <ul>
-                            <li>Jakobson, R. (1960). Closing statements: Linguistics and Poetics. MIT Press.</li>
-                            <li>Kerbrat-Orecchioni, C. (1997). La enunciación. Cátedra.</li>
-                            <li>Fiorin, J. L. (2008). Elementos de análisis del discurso. Contexto.</li>
-                            <li>Yule, G. (2017). The Study of Language. Cambridge University Press.</li>
-                            <li>Real Academia Española (2024). Funciones del lenguaje.</li>
-                        </ul>
+                    <h4>Función Referencial</h4>
+                    <p>Es la función orientada al <strong>contexto</strong>. Se usa para transmitir información objetiva sobre la realidad.</p>
+                    <div class="alert alert-primary">
+                        Ejemplo: "La Tierra tarda 24 horas en completar una rotación."
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Seccion de Reflexion -->
-    <section id="reflexion" class="py-5 fade-in-section">
-        <div class="container">
-            <h2 class="text-center mb-4">Reflexión final</h2>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <div class="lead">
-                        <h3>“Lo que decimos nace de la mente; lo que no decimos brota del alma.”</h3>
-                        <p>
-                            La comunicación no empieza en la palabra ni termina en el silencio. Hablar es construir
-                            puentes con la voz, pero callar también es decir: decir con los gestos, con la mirada, con
-                            el cuerpo que revela lo que el pensamiento intenta esconder. La comunicación verbal nos
-                            permite ordenar el mundo con ideas; la comunicación no verbal, en cambio, lo revela con
-                            sinceridad.
-
-                            Cuando ambos modos se armonizan, el mensaje se vuelve humano: claro, auténtico y capaz de
-                            transformar. Comprender esta unión es entender que no solo nos comunicamos para ser
-                            escuchados, sino para ser interpretados, sentidos y recordados.
-                        </p>
-                    </div>
+                    
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <section class="py-5 fade-in-section">
+        <div class="container text-center">
+            <div class="author-card mx-auto" style="max-width: 350px;">
+                <div class="card-body">
+                    <div class="author-avatar mb-3">
+                        <img src="images/WhatsApp Image 2025-12-01 at 6.48.33 PM.jpeg" alt="Juan José Gallego" class="author-photo">
+                    </div>
+                    <h4 class="card-title">Juan José Gallego Bran</h4>
+                    <p class="text-muted">Autor & Especialista</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer class="bg-dark text-white text-center py-4">
-        <div class="container">
-            <p class="mb-0">© 2025 Blog de Comunicación. Todos los derechos reservados.</p>
-        </div>
+        <p class="mb-0">© 2025 Blog de Comunicación. Todos los derechos reservados.</p>
     </footer>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JavaScript Externo -->
-    <script src="script.js"></script>
-</body>
+    <script>
+        // ===== ANIMACIÓN DE SCROLL =====
+        function handleScrollAnimation() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    section.classList.add('is-visible');
+                }
+            });
+        }
 
+        document.addEventListener('DOMContentLoaded', () => {
+            handleScrollAnimation();
+        });
+
+        window.addEventListener('scroll', handleScrollAnimation);
+
+        // ===== SMOOTH SCROLL PARA LOS ENLACES DE NAVEGACIÓN =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                
+                if (target) {
+                    const offsetTop = target.offsetTop - 56; 
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== DESTACAR ENLACE ACTIVO EN LA NAVEGACIÓN =====
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
 </html>
